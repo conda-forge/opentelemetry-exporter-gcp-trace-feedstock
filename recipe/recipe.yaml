@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: opentelemetry-exporter-gcp-trace
+  version: "1.15.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/o/opentelemetry-exporter-gcp-trace/opentelemetry_exporter_gcp_trace-${{ version }}.tar.gz
+  sha256: 70db6b807756c0815dce6af2f230663a07983f73bde0b7302e21f3a241b512cd
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - google-cloud-trace ~=1.1
+    - opentelemetry-api ~=1.30
+    - opentelemetry-sdk ~=1.30
+    - opentelemetry-resourcedetector-gcp <1.15,>=1.5.0dev0
+    # - typing_extensions
+    # - typing_extensions
+
+    - typing-extensions
+tests:
+- python:
+    imports:
+      - opentelemetry
+    pip_check: true
+    python_version:
+      - ${{ python_min }}.*
+      - "*"
+
+about:
+  summary: Google Cloud Trace exporter for OpenTelemetry
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://github.com/GoogleCloudPlatform/opentelemetry-operations-python/tree/main/opentelemetry-exporter-gcp-trace
+
+extra:
+  recipe-maintainers:
+    - rxm7706
